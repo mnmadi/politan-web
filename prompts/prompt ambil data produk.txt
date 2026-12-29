@@ -1,0 +1,5 @@
+Ambil 8 data produk beserta gambar/kategori/harga/stok/deskripsi yang ada di referensi D:\politan\katalog.html (dan app.js/assets di D:\politan jika ada) lalu masukkan ke dalam database Laravel di D:\politan-laravel:
+1. Buat `database/seeders/ProductSeeder.php` berisi 8 produk tersebut (kategori seperti Pangan & Beras, Perkebunan, Pupuk & Sarana, Hasil Hutan, Hortikultura, dll.) dan panggil di `DatabaseSeeder.php`.
+2. Pastikan gambar-gambar produknya ada di `public/assets/` atau `public/uploads/products/` dan terhubung ke kolom `image` produk (tidak 404).
+3. Hubungkan halaman `/katalog` (dan bagian katalog di `/`) agar membaca data dari tabel `products` MySQL, sambil mempertahankan tampilan header, filter kategori/pencarian/status stok, dan kartu produk seperti `D:\politan\katalog.html`.
+4. Jalankan `php artisan db:seed --class=ProductSeeder` (atau beri tahu perintah pastinya jika ada penyesuaian) dan pastikan di `/admin/products` maupun `/katalog` jumlahnya menjadi 8 produk.

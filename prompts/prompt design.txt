@@ -1,0 +1,9 @@
+Baca file DESIGN.md, AGENTS.md, docs/PRD.md, serta hasil ekspor di folder design/. Buat proyek website front-end Politeknik Pertanian (Politan) menggunakan HTML5 semantik, Tailwind CSS (via CDN), dan JavaScript modular (app.js).
+
+Struktur & konten yang wajib dibuat:
+1. index.html — Halaman portal utama Politan (header/navigasi, hero section, profil singkat, ringkasan unit usaha kampus, footer) sesuai palet warna, tipografi, dan komponen di DESIGN.md.
+2. katalog.html (atau bagian katalog terintegrasi) — Modul Katalog Produk Unit Usaha Kampus (products) dengan data contoh realistis (nama produk, kategori, harga, stok/status, deskripsi), fitur pencarian, filter kategori, dan modal/panel detail produk.
+3. app.js — Logika data products, render kartu katalog, filter/pencarian, dan interaksi menu mobile.
+4. Responsif rapi di lebar 360px (mobile) dan 1366px (desktop) tanpa overflow horizontal.
+
+Tulis dan simpan langsung file-file tersebut ke folder proyek, lalu ringkas daftar file yang dibuat.

@@ -1,0 +1,5 @@
+Gabungkan halaman publik dari referensi D:\politan\index.html (dan katalog.html jika ada) ke dalam Laravel di D:\politan-laravel:
+1. Buat view Blade publik (misalnya resources/views/home.blade.php) yang meniru tampilan/bagian dari D:\politan\index.html, memakai aset di public/ (perbaiki path CSS/JS/gambar yang 404).
+2. Hubungkan route GET / ke view publik tersebut (gantikan welcome.blade.php) dan kirim data produk dari tabel `products` MySQL.
+3. Pastikan tombol Login/Admin di halaman publik mengarah ke /login atau /admin/products (jika sudah login), dan tombol "Beranda Publik" di sidebar admin mengarah ke /.
+4. Cek tidak ada error route atau view.

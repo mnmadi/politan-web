@@ -1,0 +1,30 @@
+Buatkan fitur lengkap tahap awal untuk proyek "Unit Usaha Kampus" di folder D:\politan-laravel (Laravel 11, PHP 8.2, database MySQL `politan_uas_db` yang sudah termigrasi).
+
+Konteks proyek:
+- Aset lama sudah ada di `public/assets`, `public/app.js`, `public/styles.css`, dan `public/tailwind-config.js` (perhatikan bahwa di `public/` nama filenya bisa tanpa ekstensi jika ter-copy begitu saja, jadi cek dan rapikan jika perlu).
+- Dokumen referensi dan acuan proyek ada di `docs/`, `design/`, `screenshots/`, dan `AGENTS` (atau `AGENTS.md`).
+- File `D:\politan\index.html` dan `D:\politan\katalog.html` bisa kamu baca sebagai referensi tampilan (jangan diubah atau ditimpa).
+
+Yang perlu kamu kerjakan sekarang:
+1. Cek dan lengkapi file yang sudah dibuat via `php artisan make:model Product -mcr` (jangan buat duplikat):
+   - Migration `create_products_table` dengan kolom:
+     - `name` (string)
+     - `category` (string, nullable)
+     - `price` (unsignedInteger, default 0)
+     - `stock` (unsignedInteger, default 0)
+     - `description` (text, nullable)
+     - `image` (string, nullable)
+   - Model `Product` dengan `$fillable` yang sesuai
+   - `ProductController`
+   Lalu jalankan `php artisan migrate`.
+2. Buat halaman Login & Logout Admin sederhana menggunakan session authentication Laravel bawaan (tanpa package tambahan yang berat), lengkap dengan:
+   - Route `/login` (GET & POST) dan `/logout` (POST)
+   - Middleware `auth` untuk melindungi route admin/CRUD produk
+   - Seeder `AdminUserSeeder` untuk 1 akun admin (email & password jelas untuk testing)
+3. Buat fitur CRUD Produk lengkap di `/admin/products` (index, create, store, edit, update, destroy) dengan validasi form (termasuk validasi upload gambar opsional `jpg,jpeg,png,webp`, maks 2048 KB ke `public/uploads/products`), serta pesan sukses/error (flash message).
+4. Gunakan Blade + Tailwind CSS yang rapi dan responsif untuk halaman Login dan Dashboard CRUD Produk, selaras dengan gaya di `public/styles.css` / `public/tailwind-config.js`.
+5. Setelah selesai, tampilkan ringkasan file yang dibuat/diubah, akun admin hasil seeder, dan cara mengeceknya di `http://127.0.0.1:8000`.
+
+Catatan:
+- Jangan ubah `.env` selain jika benar-benar diperlukan.
+- Pastikan tidak ada error syntax atau route conflict.
