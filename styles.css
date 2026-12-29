@@ -1,0 +1,125 @@
+/* Portal-Politan — Gaya Tambahan & Aksesibilitas (selaras dengan design/DESIGN.md) */
+
+html,
+body {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.icon-fill {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Native <dialog> modal styling & subtle enter transition */
+dialog.politan-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid #dce5d6;
+  border-radius: 12px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  box-shadow: 0 20px 44px -16px rgba(17, 45, 22, 0.28);
+}
+
+dialog.politan-dialog::backdrop {
+  background: rgba(17, 34, 21, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+dialog.politan-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: surface-enter 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Mobile menu panel transition */
+.mobile-nav-panel {
+  animation: surface-enter 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Subtle horizontal scrollbar hiding for filter chip strip if needed on 360px */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid #1b5e20;
+  outline-offset: 2px;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 60;
+  background: #1b5e20;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Product card hover polish */
+.product-card {
+  transition: border-color 120ms ease-out, transform 120ms ease-out, box-shadow 120ms ease-out;
+}
+.product-card:hover {
+  border-color: #1b5e20;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -14px rgba(27, 94, 32, 0.25);
+}
+
+@keyframes surface-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+  dialog.politan-dialog[open],
+  .mobile-nav-panel {
+    animation: none;
+  }
+  .product-card,
+  .product-card:hover {
+    transition: none;
+    transform: none;
+  }
+}

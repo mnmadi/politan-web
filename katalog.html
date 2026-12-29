@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Katalog produk unit usaha kampus Politeknik Pertanian — cari, filter kategori, dan lihat detail stok serta harga produk.">
+  <title>Katalog Produk — Portal-Politan</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="tailwind-config.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="catalog" class="bg-light-background text-light-on-background font-body antialiased min-h-screen flex flex-col">
+  <a href="#konten-utama" class="skip-link">Lewati ke katalog produk</a>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg h-16 md:h-20 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0 min-w-0">
+        <span class="w-9 h-9 md:w-10 md:h-10 rounded-DEFAULT bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px] md:text-title-lg" aria-hidden="true">eco</span>
+        </span>
+        <span class="font-headline text-[18px] md:text-title-lg font-semibold text-light-primary truncate">Portal-Politan</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 lg:gap-gutter-xl">
+        <a href="index.html#beranda" class="font-label text-label-lg text-light-on-surface hover:text-light-primary hover:underline underline-offset-4 transition-colors duration-state-change">Beranda</a>
+        <a href="index.html#profil" class="font-label text-label-lg text-light-on-surface hover:text-light-primary hover:underline underline-offset-4 transition-colors duration-state-change">Profil</a>
+        <a href="index.html#program-studi" class="font-label text-label-lg text-light-on-surface hover:text-light-primary hover:underline underline-offset-4 transition-colors duration-state-change">Program Studi</a>
+        <a href="katalog.html" aria-current="page" class="font-label text-label-lg text-light-primary underline underline-offset-4 decoration-2">Katalog Produk</a>
+        <a href="index.html#berita" class="font-label text-label-lg text-light-on-surface hover:text-light-primary hover:underline underline-offset-4 transition-colors duration-state-change">Berita</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-open-admin-info class="inline-flex items-center justify-center gap-1.5 px-3 md:px-gutter-md py-2 md:py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-sm md:text-label-lg shadow-sm hover:bg-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[18px] md:text-title-md" aria-hidden="true">admin_panel_settings</span>
+          <span class="hidden sm:inline">Login Admin</span>
+          <span class="sm:hidden">Admin</span>
+        </button>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="md:hidden w-10 h-10 rounded-DEFAULT border border-light-outline-variant bg-light-surface text-light-on-surface inline-flex items-center justify-center hover:bg-light-surface-container-low cursor-pointer"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Buka menu navigasi">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <nav id="mobile-menu" aria-label="Navigasi mobile" hidden class="mobile-nav-panel md:hidden border-t border-light-outline-variant bg-light-surface">
+      <div class="px-4 py-3 flex flex-col gap-1">
+        <a href="index.html#beranda" data-mobile-nav-link class="px-3 py-2.5 rounded-DEFAULT text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Beranda</a>
+        <a href="index.html#profil" data-mobile-nav-link class="px-3 py-2.5 rounded-DEFAULT text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Profil</a>
+        <a href="index.html#program-studi" data-mobile-nav-link class="px-3 py-2.5 rounded-DEFAULT text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Program Studi</a>
+        <a href="katalog.html" data-mobile-nav-link aria-current="page" class="px-3 py-2.5 rounded-DEFAULT bg-light-secondary-container text-light-primary font-label text-label-lg">Katalog Produk</a>
+        <a href="index.html#berita" data-mobile-nav-link class="px-3 py-2.5 rounded-DEFAULT text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">Berita</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten-utama" class="flex-1 bg-light-surface-container-low">
+    <!-- Page Header -->
+    <section class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg py-8 md:py-10 flex flex-col gap-4">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-label-sm font-label text-light-on-surface-variant">
+          <a href="index.html" class="hover:text-light-primary hover:underline underline-offset-4">Beranda</a>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+          <span class="text-light-primary">Katalog Produk</span>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1.5 min-w-0">
+            <h1 class="font-headline text-display-lg-mobile md:text-headline-lg text-light-on-surface">
+              Katalog Produk Unit Usaha
+            </h1>
+            <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant max-w-prose">
+              Daftar produk hasil riset dan unit usaha kampus Politeknik Pertanian berdasarkan skema tabel <code class="font-mono text-body-md px-1.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container">products</code>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">inventory_2</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" id="summary-total">0 produk</span>
+            </div>
+            <div class="px-3.5 py-2 rounded-md bg-light-primary-container/60 border border-light-outline-variant flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-light-on-primary-container" aria-hidden="true">check_circle</span>
+              <span class="font-mono text-mono-md text-light-on-primary-container tabular-nums" id="summary-available">0 tersedia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filters & Grid -->
+    <section aria-label="Daftar dan filter produk" class="max-w-7xl mx-auto px-4 sm:px-gutter-lg py-6 md:py-10 flex flex-col gap-6">
+      <!-- Control Bar -->
+      <div class="rounded-md bg-light-surface border border-light-outline-variant p-4 md:p-5 flex flex-col gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <!-- Search -->
+          <div class="md:col-span-6 relative">
+            <label for="search-input" class="sr-only">Cari nama, kategori, atau deskripsi produk</label>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Cari produk (mis. beras, kopi, kompos)..."
+              autocomplete="off"
+              class="w-full pl-10 pr-4 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant/70 font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <!-- Stock Filter -->
+          <div class="md:col-span-3">
+            <label for="stock-filter" class="sr-only">Filter status stok</label>
+            <select
+              id="stock-filter"
+              class="w-full px-3 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">Semua Status Stok</option>
+              <option value="available">Tersedia</option>
+              <option value="out">Habis</option>
+            </select>
+          </div>
+
+          <!-- Sort -->
+          <div class="md:col-span-3">
+            <label for="sort-select" class="sr-only">Urutkan produk</label>
+            <select
+              id="sort-select"
+              class="w-full px-3 py-2.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="featured">Urutan: Unggulan</option>
+              <option value="price-asc">Harga: Terendah</option>
+              <option value="price-desc">Harga: Tertinggi</option>
+              <option value="name-asc">Nama: A–Z</option>
+              <option value="stock-desc">Stok: Terbanyak</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-light-outline-variant">
+          <div id="category-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" role="group" aria-label="Filter kategori produk">
+            <!-- Diisi otomatis oleh app.js -->
+          </div>
+
+          <button
+            id="reset-filters-btn"
+            type="button"
+            hidden
+            class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer shrink-0 self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+            <span>Reset Filter</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Counter -->
+      <div class="flex items-center justify-between gap-3">
+        <p id="result-count" class="font-body text-body-md text-light-on-surface-variant tabular-nums" aria-live="polite">
+          Memuat daftar produk...
+        </p>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="catalog-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-gutter-lg items-stretch" aria-live="polite">
+        <!-- Diisi otomatis oleh app.js -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="catalog-empty-state" hidden class="rounded-md bg-light-surface border border-light-outline-variant p-8 md:p-12 text-center flex flex-col items-center gap-3">
+        <span class="w-14 h-14 rounded-full bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[30px]" aria-hidden="true">search_off</span>
+        </span>
+        <h2 class="font-headline text-title-lg text-light-on-surface">Produk tidak ditemukan</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
+          Tidak ada produk yang cocok dengan kata kunci atau filter yang dipilih. Coba ubah pencarian atau tampilkan semua kategori.
+        </p>
+        <button
+          id="empty-reset-btn"
+          type="button"
+          class="mt-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span>Tampilkan Semua Produk</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light-primary text-light-on-primary mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg py-10 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter-xl">
+      <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">eco</span>
+          <span class="font-headline text-title-lg">Portal-Politan</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-primary/90 max-w-prose">
+          Politeknik Pertanian — Pusat Pendidikan Vokasi Agribisnis &amp; Unit Usaha Produk Pertanian Ramah Lingkungan.
+        </p>
+      </div>
+
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-md">Alamat &amp; Kontak</h3>
+        <address class="not-italic flex flex-col gap-1 font-body text-body-md text-light-on-primary/90">
+          <span>Jl. Agroindustri Lestari No. 14, Kampus Terpadu Politeknik Pertanian</span>
+          <span>Telp: (021) 555-0194 &middot; info@portal-politan.ac.id</span>
+        </address>
+      </div>
+
+      <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-md">Tautan Cepat</h3>
+        <nav aria-label="Tautan cepat footer" class="flex flex-col gap-gutter-xs">
+          <a href="index.html#beranda" class="font-body text-body-md text-light-on-primary underline-offset-4 hover:underline">Beranda</a>
+          <a href="index.html#profil" class="font-body text-body-md text-light-on-primary underline-offset-4 hover:underline">Profil Institusi</a>
+          <a href="index.html#program-studi" class="font-body text-body-md text-light-on-primary underline-offset-4 hover:underline">Program Studi</a>
+          <a href="katalog.html" class="font-body text-body-md text-light-on-primary underline-offset-4 hover:underline">Katalog Produk</a>
+        </nav>
+      </div>
+    </div>
+    <div class="border-t border-light-on-primary/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span class="font-body text-label-sm text-light-on-primary/90">&copy; 2026 Portal-Politan — Politeknik Pertanian. Seluruh hak cipta dilindungi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Produk -->
+  <dialog id="product-detail-dialog" class="politan-dialog bg-light-surface-container-lowest w-[calc(100%-24px)] max-w-xl" aria-labelledby="detail-title">
+    <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-light-outline-variant shrink-0">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span id="detail-category" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container border border-light-outline-variant text-light-on-secondary-container font-label text-label-sm">Kategori</span>
+          <span id="detail-sku" class="font-mono text-label-sm text-light-on-surface-variant">PRD-001</span>
+        </div>
+        <h2 id="detail-title" class="font-headline text-title-lg text-light-on-surface">Nama Produk</h2>
+      </div>
+      <button type="button" data-close-dialog="product-detail-dialog" aria-label="Tutup detail produk" class="w-9 h-9 rounded-DEFAULT inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="p-5 flex flex-col gap-4 overflow-y-auto">
+      <div class="aspect-[16/10] w-full rounded-DEFAULT overflow-hidden border border-light-outline-variant bg-light-surface-container-low shrink-0">
+        <img id="detail-image" src="assets/images/produk-beras-organik.png" alt="Foto produk" class="w-full h-full object-cover">
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span id="detail-price" class="font-mono text-headline-md text-light-primary tabular-nums">Rp 0</span>
+        <span id="detail-stock-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full font-label text-label-sm tabular-nums">Tersedia</span>
+      </div>
+
+      <p id="detail-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant p-3.5 text-body-md">
+        <div>
+          <dt class="font-label text-label-sm text-light-on-surface-variant">Unit Usaha</dt>
+          <dd id="detail-unit" class="font-medium text-light-on-surface mt-0.5">-</dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-sm text-light-on-surface-variant">Kemasan / Berat</dt>
+          <dd id="detail-weight" class="font-medium text-light-on-surface mt-0.5">-</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-t border-light-outline-variant bg-light-surface-container-low shrink-0">
+      <span id="detail-updated" class="font-body text-label-sm text-light-on-surface-variant">Diperbarui: -</span>
+      <button type="button" data-close-dialog="product-detail-dialog" class="px-gutter-md py-2 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors cursor-pointer">
+        Tutup
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Modal Info Login Admin -->
+  <dialog id="admin-info-dialog" class="politan-dialog bg-light-surface-container-lowest w-[calc(100%-24px)] max-w-md" aria-labelledby="admin-info-title">
+    <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-light-outline-variant">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-DEFAULT bg-light-secondary-container text-light-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+        </span>
+        <h2 id="admin-info-title" class="font-headline text-title-lg text-light-on-surface">Panel Admin</h2>
+      </div>
+      <button type="button" data-close-dialog="admin-info-dialog" aria-label="Tutup informasi admin" class="w-9 h-9 rounded-DEFAULT inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="p-5 flex flex-col gap-3">
+      <p class="font-body text-body-md text-light-on-surface-variant">
+        Autentikasi dan operasi CRUD tabel <code class="font-mono text-body-md px-1 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container">products</code> dijadwalkan pada tahap integrasi backend (Laravel &amp; basis data) sesuai spesifikasi di <strong>docs/PRD.md</strong>.
+      </p>
+      <p class="font-body text-body-md text-light-on-surface-variant">
+        Saat ini Anda dapat menggunakan fitur pencarian, filter kategori, filter status stok, dan modal detail produk secara penuh.
+      </p>
+    </div>
+    <div class="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-light-outline-variant bg-light-surface-container-low">
+      <button type="button" data-close-dialog="admin-info-dialog" class="px-gutter-md py-2 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors cursor-pointer">
+        Mengerti
+      </button>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
