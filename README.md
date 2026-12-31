@@ -12,7 +12,7 @@ Repositori frontend statis untuk proyek **UAS WEB 3A IMK** (Politeknik Pertanian
 - **Live Demo (Vercel):** https://politan-web.vercel.app
 - **Repo Frontend Statis & Vercel:** https://github.com/mnmadi/politan-web
 - **Repo Backend & Dokumentasi Arsip (Laravel):** https://github.com/mnmadi/Politan-Laravel
-- **Video Demo YouTube (5–8 Menit):** [Link YouTube Unlisted / Public]
+- **Video Demo YouTube (5–8 Menit):** https://youtu.be/rDlNkSNcM2A
 
 ## Ringkasan Fitur & Pembagian Repositori
 - **Versi Publik Statis (`politan-web`):** Menampilkan portal dan katalog produk unit usaha kampus (HTML, Tailwind CSS, JavaScript) yang dapat dibuka tanpa login untuk pratinjau katalog, pencarian, filter, dan modal detail produk.
